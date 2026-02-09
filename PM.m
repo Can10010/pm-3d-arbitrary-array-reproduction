@@ -2,14 +2,28 @@
 clc; clear; close all;
 
 %% 参数与真值（对齐：M=8, N=8, K=2）
-M = 8; N = 8; K = 2; item = 20; SNR = 50; L = 200;
+M = 8; N = 8; K = 2; item = 1000; SNR = 10; L = 100;
 lambda = 1;               % 波长
-theta_t = [20 50];   phi_t = [25 35];
-theta_r = [10 25];   phi_r = [15 35];
+% DOD: (t, phi_t) ; DOA: (r, phi_r)
+theta_t = [10 50];    phi_t = [20 100];
+theta_r = [40 70];    phi_r = [-45 50];
+
 K = numel(theta_r);
 
 dmax = lambda/2;
-loc_t = dmax*rand(M,3);   loc_r = dmax*rand(N,3);
+
+loc_t = zeros(M,3);
+for m = 2:M
+    v = randn(1,3); v = v/norm(v);
+    loc_t(m,:) = loc_t(m-1,:) + dmax*v;   % 每步 = λ/2
+end
+
+loc_r = zeros(N,3);
+for n = 2:N
+    v = randn(1,3); v = v/norm(v);
+    loc_r(n,:) = loc_r(n-1,:) + dmax*v;
+end
+
 xt = loc_t(:,1); yt = loc_t(:,2); zt = loc_t(:,3);
 xr = loc_r(:,1); yr = loc_r(:,2); zr = loc_r(:,3);
 

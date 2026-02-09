@@ -48,27 +48,7 @@ DOI: **10.1080/00207217.2012.743094**
 * `SNR`：信噪比（dB）
 * `lambda`：波长（本仓库示例常取 `lambda = 1` 归一化）
 
-### 阵列几何（极简随机版）
 
-为便于快速复现，本仓库采用最简几何（坐标落在半波长范围内）：
-
-```matlab
-dmax = lambda/2;
-loc_t = dmax*rand(M,3);   loc_r = dmax*rand(N,3);
-```
-
----
-
-## 关于 K 的复现现象（K=2 与 K=3）
-
-论文仿真部分明确采用 **K=2** 的两目标设置，并在 **M=N=8**、**SNR=10 dB**、**L=100** 等条件下展示散点结果（Figure 1/2），并在 **L=200, K=2** 条件下给出 RMSE 对比（Figure 3）。 
-
-在本仓库复现过程中观察到：
-
-* 当 **M=N=8, K=2**（对齐论文仿真设置）时，通常 **SNR≈10 dB** 即可稳定得到正确的 DOA/DOD 散点聚类（与论文图示一致）。 
-* 当仅将目标数增至 **K=3**（其余流程不变）时，算法门限与数值敏感性通常会明显增强，需要更高 SNR 才能稳定（论文未对 K>2 给出对应图示或参数讨论）。 
-
-> 论文 Remark B 提到：若 K 未知，可对接收信号矩阵 X 的前 M 行做 SVD 来估计 K。 
 
 ---
 
@@ -76,11 +56,20 @@ loc_t = dmax*rand(M,3);   loc_r = dmax*rand(N,3);
 
 下图展示一组联合角度估计结果，其中黑色星号为估计值，红色叉号为真实值：
 
-<img width="700" height="300" alt="Figure_1" src="https://github.com/user-attachments/assets/df9a0a51-0c41-4dda-a2a1-9c9c26cfff95" />
+<img width="711" height="332" alt="Figure_11" src="https://github.com/user-attachments/assets/12d1b92a-40cb-41c1-8016-65d268959836" />
 
 
-（如需复现该结果，可直接运行主脚本）
+代码中阵列几何由随机方式生成。为保证结果可复现，建议使用固定随机种子，例如：
 
+```matlab
+rng(2026);   % 固定几何与随机过程，便于复现实验图
+```
+
+若希望每次运行生成不同几何，可使用：
+
+```matlab
+rng('shuffle');
+```
 --- 
 ## 依赖说明 
 **本仓库复现代码涉及两个外部依赖函数（均不随仓库分发），请自行获取并加入 MATLAB 路径。** 
@@ -89,7 +78,8 @@ loc_t = dmax*rand(M,3);   loc_r = dmax*rand(N,3);
 
 源码及许可证请见： http://www.tensortoolbox.org/
 
----
+
+
 
 ## 声明
 

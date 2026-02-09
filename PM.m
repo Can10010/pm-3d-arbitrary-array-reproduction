@@ -7,10 +7,10 @@ lambda = 1;               % 波长
 % DOD: (t, phi_t) ; DOA: (r, phi_r)
 theta_t = [10 50];    phi_t = [20 100];
 theta_r = [40 70];    phi_r = [-45 50];
-
 K = numel(theta_r);
 
 dmax = lambda/2;
+rng(2026);                 % 几何 + 噪声都可复现
 
 loc_t = zeros(M,3);
 for m = 2:M

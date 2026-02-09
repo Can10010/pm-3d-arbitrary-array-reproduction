@@ -28,10 +28,11 @@ DOI: **10.1080/00207217.2012.743094**
 
 该实现主要包括以下步骤（对应论文第 3 节算法流程 Step 1–4）：
 
-1. 构建匹配滤波输出的 MIMO 雷达数据模型 (X = AB + N)，其中 (A = A_R \odot A_T)（Khatri–Rao 结构） 
-2. 由样本协方差 (\hat R_X = XX^H/L) 构造传播子：将 (\hat R_X) 分为 (G)（前 K 列）与 (H)（其余列），计算 (\hat P_c)，并拼接 (P = [I; \hat P_c]) 
-3. 将 (P) 按接收阵元分块 (P_1,\dots,P_N)，利用相邻分块的旋转不变关系递推相位，构造矩阵 (G) 后对每个目标做 LS，得到 **2D-DOA（(\theta_r,\phi_r)）** 
-4. 对 (P) 左乘行置换矩阵 (C)（论文式(20)：(P_T = CP)），用同一 (\hat A^0) 重复相同过程，得到 **2D-DOD（(\theta_t,\phi_t)）** 
+1. 构建匹配滤波输出的 MIMO 雷达数据模型 $X=AB+N$，其中 $A=A_R\odot A_T$（Khatri–Rao 结构）
+2. 由样本协方差 $\hat R_X=XX^H/L$ 构造传播子：将 $\hat R_X$ 分为 $G$（前 $K$ 列）与 $H$（其余列），计算 $\hat P_c$，并拼接 $P=[I;\hat P_c]$
+3. 将 $P$ 按接收单元分块 $P_1,\dots,P_N$，利用相邻分块的旋转不变关系递推相位，构造矩阵 $G(\theta_r,\phi_r)$
+4. 对 $P$ 左乘行置换矩阵 $C$，用同一 $\hat A_0$ 重复相同过程，得到 2D-DOD $(\theta_t,\phi_t)$。
+
 
 ---
 
@@ -79,15 +80,13 @@ loc_t = dmax*rand(M,3);   loc_r = dmax*rand(N,3);
 
 （如需复现该结果，可直接运行主脚本）
 
----
+--- 
+## 依赖说明 
+**本仓库复现代码涉及两个外部依赖函数（均不随仓库分发），请自行获取并加入 MATLAB 路径。** 
+### 1) Khatri-Rao 积：khatrirao.m 
+本代码中使用了 Khatri-Rao 积运算，依赖 MATLAB Tensor Toolbox 中的函数 khatrirao.m。 
 
-## 依赖说明
-
-**本仓库复现代码涉及外部依赖函数（如不随仓库分发，请自行获取并加入 MATLAB 路径）。**
-
-### 1) Khatri–Rao 积：`khatriRao.m`
-
-代码中使用 Khatri–Rao 积来构造 MIMO 阵列流形（论文式(3a)/(3b)中的 (\odot) 结构）。 
+源码及许可证请见： http://www.tensortoolbox.org/
 
 ---
 
